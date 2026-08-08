@@ -1,0 +1,29 @@
+algorithm_description: Masked-loss UNet trainer on monthly cubes, CPU now and GPU-ready
+algorithm_name: no2_train_dl
+algorithm_version: main
+build_command: tempo-no2-test/build.sh
+disk_space: 400GB
+docker_container_url: mas.maap-project.org/root/maap-workspaces/custom_images/maap_base:v5.0.0
+inputs:
+  config: []
+  file: []
+  positional:
+  - default: ''
+    description: S3 prefix containing cube_YYYYMM.zarr stores
+    name: cubes_dir
+    required: true
+  - default: ''
+    description: comma list YYYYMM used for training
+    name: months
+    required: true
+  - default: ''
+    description: comma list YYYYMM used for validation
+    name: val_months
+    required: true
+  - default: '20'
+    description: training epochs
+    name: epochs
+    required: true
+queue: maap-dps-worker-32vcpu-64gb
+repository_url: https://repo.maap-project.org/s0010aaa/tempo-no2-test.git
+run_command: tempo-no2-test/algorithms/09_train_dl/run.sh

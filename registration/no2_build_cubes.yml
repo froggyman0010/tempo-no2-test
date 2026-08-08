@@ -1,0 +1,41 @@
+algorithm_description: Monthly gridded DL feature cubes on the TEMPO grid, one month per job
+algorithm_name: no2_build_cubes
+algorithm_version: main
+build_command: tempo-no2-test/build.sh
+disk_space: 300GB
+docker_container_url: mas.maap-project.org/root/maap-workspaces/custom_images/maap_base:v5.0.0
+inputs:
+  config: []
+  file:
+  - default: ''
+    description: aqs_no2_clean.parquet
+    name: aqs
+    required: true
+  - default: ''
+    description: road_density_tempo_grid.nc
+    name: roads_nc
+    required: true
+  - default: ''
+    description: nlcd_isp_tempo_grid.nc
+    name: nlcd_nc
+    required: true
+  positional:
+  - default: ''
+    description: year e.g. 2024
+    name: year
+    required: true
+  - default: ''
+    description: month 1-12
+    name: month
+    required: true
+  - default: ''
+    description: S3 prefix containing the weekly TEMPO zarrs
+    name: tempo_dir
+    required: true
+  - default: ''
+    description: S3 path to hrrr_grid_YYYYMM.zarr for this month
+    name: hrrr_grid
+    required: true
+queue: maap-dps-worker-64gb
+repository_url: https://repo.maap-project.org/s0010aaa/tempo-no2-test.git
+run_command: tempo-no2-test/algorithms/07_build_cubes/run.sh
